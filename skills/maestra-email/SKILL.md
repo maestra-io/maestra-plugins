@@ -3,7 +3,7 @@ name: maestra-email
 description: Creates and edits emails for the Maestra Platform email editor (visual builder) from a text description. Use when the user asks to create or change an email, describes an email template, or asks to make a campaign — including personalized content, product recommendation rows, blocks for a segment and branded letter styles. The technical layout is handed over for preview and saving through the companion skill maestra-email-ops.
 metadata:
   author: Maestra.io
-  version: 2.0.1
+  version: 2.0.2
 ---
 
 # maestra-email — email generation
@@ -47,7 +47,7 @@ A critical problem in these rules, or the user asking to pass feedback to the de
    - **A mockup is given** (a design file, a picture of a layout, an email from another platform) — it shows where each element ended up on one screen, not how it is built. The tag follows the element's role, not its drawing: what the reader presses to act is a `Button`, however the mockup draws it, and so for every element — what it does in the email picks the tag from "Tags and pages", not the shapes it is drawn with. The layout follows the arrangement: what stands side by side in one line is the columns of one row, spacing is the distance between neighbours, never a position — and the layout must hold on the desktop and on the phone (`email.topics.containers`). Before generation, name to the user the mockup's width when it is not the width of the email being built (600 for a new one) and ask which to take: blocks of a wider email do not fit a narrower one.
    - **A reference is given** (a website, a brand, a screenshot) — fix before generation: 2–3 brand colors in `#RRGGBB`, a contrasting pair of sections, three levels of text size, and apply them through the structure of sections, background and color, not only text. The default styles are a stub for when nothing is known, not the target look.
    - **Restyling an existing node that follows the branded letter styles** — after Ops's question (`maestra-email-ops`, §3): "this one" — on the node, "all of them" — in the styles.
-   - **Blocks for different segments** ("this banner for the «Men» segment, that one for «Women»") — the segments are an input of step 2; each such block or row gets `targeting` (*`targeting`* below). Nothing said about segments — write none.
+   - **Blocks for different segments** ("this banner for the «Men» segment, that one for «Women»") — the segments are an input of step 2; each such block or row gets `targeting` (*`targeting`* below). Nothing said about segments — write none. A segment that must not get the campaign at all ("don't send this to «Staff»", "everyone except recent buyers") is not `targeting`: it is the campaign's "Don't send to" list, set by Ops (`references/recipients.md` of maestra-email-ops).
    - **A saved editor block is asked for** ("our footer from the editor") — Ops finds it and the user picks it (`maestra-email-ops`, Quickstart, "A saved editor block"); place it instead of the named section and leave the rest untouched: `kind` `block` comes as ordinary `<Block>` JSX and is placed as it came, `quokka` and `sync` as their tags. If the email uses a theme, warn: the block's styles are fixed values and no longer follow it. Nothing found — say so, then offer to build it.
 
 2. **Get the inputs through Ops before generating:** every image address, the theme fragment when a look moves into the branded letter styles, the product mechanic and tenant names from lookups, the segment of every block shown to or hidden from one, a project font's `internalId`.

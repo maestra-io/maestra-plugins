@@ -1,9 +1,9 @@
 ---
 name: maestra-email-ops
-description: Operational actions for Maestra emails — preview, reading and saving the visual template, branded letter styles, saved templates (an email by one, changing, creating, copying), saved blocks, a block shown only to a segment, reading/editing campaign metadata and recipients (a segment or a filter), what a campaign still needs to go out, test sends, finding gallery assets via MCP, uploading images from the user's machine through the MCP App panel, PNG preview links, and an inbox-style mockup of the finished email (before/after when there is an earlier version) to share with a client or the team. Use together with the maestra-email skill when images, a preview, a check, a test send or a write to Maestra are needed, or when the user wants a picture of the email as it looks in an inbox ("before/after", "до/после", "mockup", "скриншот для клиента").
+description: Operational actions for Maestra emails — preview, reading and saving the visual template, branded letter styles, saved templates (an email by one, changing, creating, copying), saved blocks, a block shown only to a segment, reading/editing campaign metadata and recipients (a segment or a filter, and segments kept out with "Don't send to"), what a campaign still needs to go out, test sends, finding gallery assets via MCP, uploading images from the user's machine through the MCP App panel, PNG preview links, and an inbox-style mockup of the finished email (before/after when there is an earlier version) to share with a client or the team. Use together with the maestra-email skill when images, a preview, a check, a test send or a write to Maestra are needed, or when the user wants a picture of the email as it looks in an inbox ("before/after", "до/после", "mockup", "скриншот для клиента").
 metadata:
   author: Maestra.io
-  version: 1.1.2
+  version: 1.2.0
 ---
 
 > Note: `Mindboxeditor` is the platform's literal editor-kind value returned by the API (legacy name); do not rename it.
@@ -85,7 +85,7 @@ The sending protocol is mandatory in both cases:
 | "email subject", sender, preheader | `campaign_get` → `campaign_edit_content` |
 | Name, UTM, schedule | `campaign_get` → `campaign_edit` |
 | A block or a row only for a segment, or hidden from one | `segments_list` with `entityType: User`, only segments of `Active` segmentations, the user picks by name → show or hide → the Generator writes `targeting` → the line in the save confirmation |
-| Set recipients: a segment or a filter | `references/recipients.md` |
+| Set recipients: a segment or a filter; keep segments out ("Don't send to") | `references/recipients.md` |
 | A new campaign from scratch | "New campaign from scratch": folder/brand lookup → email details card (`maestra-email` step 0) → `campaign_create` |
 | Test send of an email | "Test send" |
 | An image: in the gallery / from the user's machine / by an HTTPS link | "Images" |
@@ -437,6 +437,9 @@ missing, in words, offering to fill in what MCP can:
   another; `not set` — ask for the name and the address, there is no list of senders to pick from;
 - **recipients** of a bulk campaign — `Recipients: not selected`: offer a segment or a filter
   (`references/recipients.md`); an automated campaign takes its audience from the flow;
+- **a segment in "Don't send to" that is not calculated** — when the save errors name it, offer to wait for the
+  calculation or to remove it from the list; `readyForSending: no` with no named error and a non-empty
+  "Don't send to" list — name such a segment as a possible cause only (`references/recipients.md`);
 - **validation errors** of the campaign — name each one in words; an error about the email goes to the
   Generator;
 - the schedule, if the user wants a date.
@@ -513,5 +516,5 @@ Invariants (the procedure is not repeated here — **before running it you MUST 
 | You are composing MCP `feedback` text and it is unclear how to write `problem`/`context` | `references/feedback-examples.md` | Examples of user-report and agent-observation from real runs + anti-examples |
 | HTML download, rendering diagnostics, PNG links missing | `references/preview-qa.md` | The extended QA procedure: download HTML, MCP PNG links, diagnosing complaints, repeats and fallback |
 | Saved templates | `references/saved-template.md` | Picking a template; an email by it; changing, creating, copying |
-| Set or change the campaign's recipients: a segment or a filter | `references/recipients.md` | Choosing the method, `segments_list` / the filter-building skill (`maestra:filter-build`), confirmation, writing |
+| Set or change the campaign's recipients: a segment or a filter; keep segments out ("Don't send to") | `references/recipients.md` | Choosing the method, `segments_list` / the filter-building skill (`maestra:filter-build`), the "Don't send to" list, confirmation, writing |
 | The user said yes to the inbox mockup or asks for a before/after picture of an email | `references/before-after-mockup.md` | Which version is "before", rendering both, choosing sample values and the subject line, running `inbox_mockup.py`, fallback, hand-over |
