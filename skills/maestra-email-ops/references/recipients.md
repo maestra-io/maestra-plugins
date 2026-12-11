@@ -45,9 +45,10 @@ recipients and stays when the recipients change.
   values from the same row.
 - The parameter replaces the whole list. To add a segment, pass the segments from step 1 plus the new one;
   to remove one, pass the others; `[]` clears the list.
-- The segment the campaign is sent to cannot be excluded.
+- Do not put the segment the campaign is sent to into the list: the platform saves it, but the campaign is then
+  not ready to send.
 - The exclusion uses the segment's last finished calculation. A segment that has never been calculated stops
   the send: the campaign stays `readyForSending: no`, and the save errors name the segment (`Segment "…" from
   "Don't send to" isn't calculated yet …`). Relay it in words and offer to wait for the calculation or to remove
-  the segment from the list.
+  the segment from the list. After the segment is calculated, the next save of the campaign checks it again.
 - A segment used in "Don't send to" cannot be deleted while a campaign uses it.

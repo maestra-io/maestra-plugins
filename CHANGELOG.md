@@ -6,8 +6,8 @@
 do not get the campaign, whatever segment, filter or file it is sent to. `references/recipients.md` has the
 rules: email, SMS, mobile push and universal channel bulk campaigns only; segments picked by name from
 `segments_list`; `recipientsExcludedSegments` of `campaign_edit` replaces the whole list, so the skill passes
-the current segments from `campaign_get` plus or minus the change; the campaign's own segment cannot be
-excluded. A segment that has never been calculated keeps the campaign not ready, and the save errors name
+the current segments from `campaign_get` plus or minus the change; the campaign's own segment is not put in the
+list, because the campaign is then not ready to send. A segment that has never been calculated keeps the campaign not ready, and the save errors name
 it: the send checklist relays that and offers to wait or to remove the segment.
 
 `maestra-email` 2.0.2 — a segment that must not get the campaign at all goes to Ops as "Don't send to",
