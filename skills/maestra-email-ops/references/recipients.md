@@ -26,8 +26,8 @@ The "exclude inactive/new" toggles are UI only.
      user asks for a filter.
 3. Confirmation before the write is always separate, even with an explicit request. Name
    the campaign, the method and the audience in words — the segment name or the filter conditions — and
-   say that the previous recipients, if any, will be replaced. For "Don't send to", name the whole list
-   after the change.
+   when the segment or filter changes, say that the previous recipients, if any, will be replaced. A change of
+   "Don't send to" alone keeps the recipients: name the whole list after the change instead.
 4. `campaign_edit`, then check the `Recipients` block of the response and say that launching the campaign is done in the UI.
    A version conflict — per the version-conflict item of the "Campaign version chain" in `SKILL.md`, without an
    automatic retry.
@@ -48,7 +48,9 @@ recipients and stays when the recipients change.
 - Do not put the segment the campaign is sent to into the list: the platform saves it, but the campaign is then
   not ready to send.
 - The exclusion uses the segment's last finished calculation. A segment that has never been calculated stops
-  the send: the campaign stays `readyForSending: no`, and the save errors name the segment (`Segment "…" from
-  "Don't send to" isn't calculated yet …`). Relay it in words and offer to wait for the calculation or to remove
-  the segment from the list. After the segment is calculated, the next save of the campaign checks it again.
+  the send: the campaign stays `readyForSending: no`. Where the platform names the reason, the save errors name the
+  segment (`Segment "…" from "Don't send to" isn't calculated yet …`): relay it in words and offer to wait for the
+  calculation or to remove the segment from the list. After the segment is calculated, the next save of the
+  campaign checks it again. Where `readyForSending: no` comes with no named error, say the campaign is not ready
+  and that a segment in "Don't send to" without a calculation is a possible cause, not a confirmed one.
 - A segment used in "Don't send to" cannot be deleted while a campaign uses it.

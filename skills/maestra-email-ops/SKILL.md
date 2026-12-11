@@ -437,8 +437,9 @@ missing, in words, offering to fill in what MCP can:
   another; `not set` — ask for the name and the address, there is no list of senders to pick from;
 - **recipients** of a bulk campaign — `Recipients: not selected`: offer a segment or a filter
   (`references/recipients.md`); an automated campaign takes its audience from the flow;
-- **a segment in "Don't send to" that is not calculated** — the save errors name it: offer to wait for the
-  calculation or to remove it from the list (`references/recipients.md`);
+- **a segment in "Don't send to" that is not calculated** — when the save errors name it, offer to wait for the
+  calculation or to remove it from the list; `readyForSending: no` with no named error and a non-empty
+  "Don't send to" list — name such a segment as a possible cause only (`references/recipients.md`);
 - **validation errors** of the campaign — name each one in words; an error about the email goes to the
   Generator;
 - the schedule, if the user wants a date.
