@@ -4,9 +4,7 @@ Every rate the audit prints comes back as a named metric on the **same `flow_rep
 money and the volume (`metrics-map.md`, "the overview, in one call"). There is nothing to compute and
 no denominator to assemble: `OpenRate`, `ClickRate`, `CTOR`, `ConversionRate`, `DeliveryRate`,
 `UnsubscribeRate`, `SpamRate` and `BounceRate` are asked for by name, per flow in the breakdown and
-for the project in `## Summary`. The one exception is a flow that sends in several channels: the rate of
-one of them comes per mailing from `campaign_report` ("What the denominators are, and what that
-forbids").
+for the project in `## Summary`. One channel of a mixed flow is the exception (below).
 
 That makes this file short, and moves its weight to the part that was never mechanical: **which rate
 is allowed to decide what, when a rate is quotable at all, and which rate belongs to a different
@@ -47,18 +45,12 @@ and never reconstruct a rate the call did not return.
 
 **A rate over a mixed-channel flow is a blend.** A flow that sends both email and SMS has one
 `OpenRate` row, and SMS reports no opens. The number is real and it is not comparable to a
-single-channel flow's. **`channels` does not take the blend apart**: it selects the flows that have a
-mailing in the channel, and their numbers still cover every channel they send in. Where a rate
-decides a verdict on a mixed flow, read the rates of its mailings in that channel from
-`campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set to that channel), and say in
-the row which channel and which mailings they cover. A mailing that other flows send too carries
-their sends in its row, so it says nothing about this flow: before using it, check the send steps of
-the other flows, in every version that ran in the window; not checked means not used. The delivery
-floor below applies to each mailing. Its row gives `Sent`, which is only the upper bound of its
-deliveries: multiply it by the channel's `Delivery rate` from the `## Summary` of the same answer
-(`mode="Full"`), and use the mailing only if the result clears 1,000. The row prints that figure
-beside the rate as an estimate. Where no mailing is left, or without `campaign_report`, the verdict
-on that flow is "can't judge by channel".
+single-channel flow's. **`channels` does not split it**: it selects flows, and their numbers still
+cover every channel they send in. For one channel, read the flow's mailings in it from
+`campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set) and name them in the row.
+Use a mailing only if no other flow sent it in the window, in any version, and its `Sent` times the
+channel's `Delivery rate` (`## Summary`, `mode="Full"`) clears the delivery floor below; print that
+estimate. No such mailing, or no `campaign_report`: the verdict is "can't judge by channel".
 
 **Opens are not what they were.** Inflated and suppressed open rates are both ordinary now — mail
 privacy protection opens on the customer's behalf, and some clients never report. An open-rate
