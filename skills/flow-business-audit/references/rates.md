@@ -4,7 +4,9 @@ Every rate the audit prints comes back as a named metric on the **same `flow_rep
 money and the volume (`metrics-map.md`, "the overview, in one call"). There is nothing to compute and
 no denominator to assemble: `OpenRate`, `ClickRate`, `CTOR`, `ConversionRate`, `DeliveryRate`,
 `UnsubscribeRate`, `SpamRate` and `BounceRate` are asked for by name, per flow in the breakdown and
-for the project in `## Summary`.
+for the project in `## Summary`. The one exception is a flow that sends in several channels: the rate of
+one of them comes per mailing from `campaign_report` ("What the denominators are, and what that
+forbids").
 
 That makes this file short, and moves its weight to the part that was never mechanical: **which rate
 is allowed to decide what, when a rate is quotable at all, and which rate belongs to a different
