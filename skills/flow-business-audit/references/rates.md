@@ -49,8 +49,10 @@ single-channel flow's. **`channels` does not take the blend apart**: it selects 
 mailing in the channel, and their numbers still cover every channel they send in. Where a rate
 decides a verdict on a mixed flow, read the rates of its mailings in that channel from
 `campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set to that channel), and say in
-the row which channel and which mailings they cover. Without `campaign_report`, the verdict on that
-flow is "can't judge by channel".
+the row which channel and which mailings they cover. A mailing that other flows send too carries
+their sends in its row, so it says nothing about this flow: check the send steps of the other flows
+before using it. Where only such mailings are left, or without `campaign_report`, the verdict on
+that flow is "can't judge by channel".
 
 **Opens are not what they were.** Inflated and suppressed open rates are both ordinary now — mail
 privacy protection opens on the customer's behalf, and some clients never report. An open-rate
