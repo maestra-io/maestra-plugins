@@ -47,7 +47,8 @@ and never reconstruct a rate the call did not return.
 `OpenRate` row, and SMS reports no opens. The number is real and it is not comparable to a
 single-channel flow's. **`channels` does not split it**: it selects flows, and their numbers still
 cover every channel they send in. For one channel, read the flow's mailings in it from
-`campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set) and name them in the row.
+`campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set and `mode="Full"`), name them
+in the row, and compare them with the channel's own rate in that answer's `## Summary`.
 Use a mailing only if no other flow sent it in the window, in any version, and it has at least 2,000
 `Sent`: the row has no deliveries, so this is twice the floor below. No such mailing, no
 `campaign_report`, mobile push or the project's own channel (far fewer can be delivered there): the
