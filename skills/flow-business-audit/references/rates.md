@@ -48,9 +48,9 @@ and never reconstruct a rate the call did not return.
 single-channel flow's. **`channels` does not split it**: it selects flows, and their numbers still
 cover every channel they send in. For one channel, read the flow's mailings in it from
 `campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set) and name them in the row.
-Use a mailing only if no other flow sent it in the window, in any version, and its `Sent` times the
-channel's `Delivery rate` (`## Summary`, `mode="Full"`) clears the delivery floor below; print that
-estimate. No such mailing, or no `campaign_report`: the verdict is "can't judge by channel".
+Use a mailing only if no other flow sent it in the window, in any version, and it has at least 2,000
+`Sent`: the row has no deliveries, so this is twice the floor below. No such mailing, or no
+`campaign_report`: the verdict is "can't judge by channel".
 
 **Opens are not what they were.** Inflated and suppressed open rates are both ordinary now — mail
 privacy protection opens on the customer's behalf, and some clients never report. An open-rate
