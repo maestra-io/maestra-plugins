@@ -54,9 +54,11 @@ decides a verdict on a mixed flow, read the rates of its mailings in that channe
 the row which channel and which mailings they cover. A mailing that other flows send too carries
 their sends in its row, so it says nothing about this flow: before using it, check the send steps of
 the other flows, in every version that ran in the window; not checked means not used. The delivery
-floor below applies to each mailing: its row gives `Sent`, not deliveries, so a mailing with fewer
-than 1,000 sent is under the floor, and the row prints `Sent` beside the rate. Where no mailing is
-left, or without `campaign_report`, the verdict on that flow is "can't judge by channel".
+floor below applies to each mailing. Its row gives `Sent`, which is only the upper bound of its
+deliveries: multiply it by the channel's `Delivery rate` from the `## Summary` of the same answer
+(`mode="Full"`), and use the mailing only if the result clears 1,000. The row prints that figure
+beside the rate as an estimate. Where no mailing is left, or without `campaign_report`, the verdict
+on that flow is "can't judge by channel".
 
 **Opens are not what they were.** Inflated and suppressed open rates are both ordinary now — mail
 privacy protection opens on the customer's behalf, and some clients never report. An open-rate
