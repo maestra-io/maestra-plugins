@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.11.1 — 2026-12-25
+
+`flow-business-audit` — the `channels` argument of `flow_report` selects the flows that have a mailing in the
+channel; their numbers still cover every channel those flows send in. The skill no longer uses it to get the rate
+of one channel: on a flow with several channels it reads the rates of that channel's mailings from
+`campaign_report`.
+
 ## 1.11.0 — 2026-12-11
 
 `maestra-email-ops` 1.2.0 — sets a bulk campaign's "Don't send to" list: up to 10 segments whose customers

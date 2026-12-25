@@ -48,7 +48,8 @@ On a single-project connection there is nothing to resolve and nothing to ask.
 | `goalName` | which goal money is counted against | only when the user named one; see invariant 6 |
 | `includeFlowIds` / `excludeFlowIds` | pin to, or exclude, flow ids | `includeFlowIds` for T1m and T5; `excludeFlowIds` to page past 200 |
 | `flowNameContains` | substring match on the name | only when the id is not yet known — it can match several flows |
-| `brands`, `channels`, `folders` | narrow the population | only when a verdict needs one channel or one brand; named in the report when used |
+| `brands`, `folders` | narrow the population | only when a verdict needs one brand or folder; named in the report when used |
+| `channels` | keeps the flows that have a mailing in the channel; **their numbers stay all-channel** | only to find those flows, never for the numbers of one channel (`rates.md`) |
 | `activeOnly` | drop flows not currently running | **off** — a flow paused mid-period still earned what it earned |
 | `startedInPeriodOnly` | only flows that first ran in the window | off, unless the question is about newly launched flows |
 | `reason` | free-form note on why this call | fill it — it is what makes the run log readable |

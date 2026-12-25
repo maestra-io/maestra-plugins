@@ -45,11 +45,12 @@ and never reconstruct a rate the call did not return.
 
 **A rate over a mixed-channel flow is a blend.** A flow that sends both email and SMS has one
 `OpenRate` row, and SMS reports no opens. The number is real and it is not comparable to a
-single-channel flow's. Where a rate decides a verdict on a mixed flow, re-run the overview with
-`channels` pinned to the one channel the verdict is about, and say in the row which channel the rate
-covers. Channel names are exact point-of-contact system names and **case-sensitive**; an unrecognised
-one returns an empty report rather than an error, so an empty answer after adding `channels` means
-the name is wrong, not that the flow is silent (`calling-the-tools.md`).
+single-channel flow's. **`channels` does not take the blend apart**: it selects the flows that have a
+mailing in the channel, and their numbers still cover every channel they send in. Where a rate
+decides a verdict on a mixed flow, read the rates of its mailings in that channel from
+`campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set to that channel), and say in
+the row which channel and which mailings they cover. Without `campaign_report`, the verdict on that
+flow is "can't judge by channel".
 
 **Opens are not what they were.** Inflated and suppressed open rates are both ordinary now — mail
 privacy protection opens on the customer's behalf, and some clients never report. An open-rate
