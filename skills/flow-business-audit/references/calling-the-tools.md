@@ -141,7 +141,7 @@ The ones that return a well-formed answer and mislead:
 | A breakdown that looks complete | `top N of M` with M above N — capped | Raise `topN`, or page with `excludeFlowIds` (invariant 2) |
 | An empty report after a `channels` filter | the channel name is wrong or wrongly cased | Read the channels in use from the send steps, re-pin (invariant 7) |
 | A flow missing from the breakdown | it sent nothing in the window | Subtract from `flows_list`; do not read it as zero (invariant 3) |
-| `ScenarioClientCount: 0` beside non-zero executions | the project does not populate the family | Declare it unavailable; do not report "reached nobody" (invariant 5) |
+| `ScenarioClientCount` is `—` or `below` | no record, or no single number for this window | Ask for one full calendar month without `timelineBucket`; do not report "reached nobody" (invariant 5) |
 | A name ending in `..` | clipped, and possibly ambiguous | Resolve before printing or matching (invariant 8) |
 | A rate that looks impossible (100%, 0%) | a denominator under the floor | «can't judge» — never a finding (`rates.md`) |
 | A `## Summary` that disagrees with the sum of the rows | the breakdown is capped, or a filter narrowed one side | Check the header and the `Filters:` line before suspecting the data |

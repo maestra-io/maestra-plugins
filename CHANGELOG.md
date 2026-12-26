@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.11.2 — 2026-12-26
+
+`flow-business-audit` — unique customers of a flow are read from `flow_report` for one full calendar month and
+never added up.
+
 ## 1.11.1 — 2026-12-25
 
 `flow-business-audit` — on a flow with several channels, the rates of one channel are read from

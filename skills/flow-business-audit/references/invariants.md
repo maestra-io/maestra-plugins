@@ -16,7 +16,7 @@ here.
 2. [`topN` silently caps the breakdown](#2-topn-silently-caps-the-breakdown)
 3. [Absence is not zero](#3-absence-is-not-zero)
 4. [A rate is not its counters divided](#4-a-rate-is-not-its-counters-divided)
-5. [The `ScenarioClient*` metrics can be empty on a live project](#5-the-scenarioclient-metrics-can-be-empty-on-a-live-project)
+5. [The `ScenarioClient*` metrics count people, one flow and one period at a time](#5-the-scenarioclient-metrics-count-people-one-flow-and-one-period-at-a-time)
 6. [A wrong goal name errors; it does not fall back](#6-a-wrong-goal-name-errors-it-does-not-fall-back)
 7. [An unknown channel returns an empty report, not an error](#7-an-unknown-channel-returns-an-empty-report-not-an-error)
 8. [Names arrive clipped](#8-names-arrive-clipped)
@@ -71,18 +71,21 @@ counters beside it on the same row are not narrowed.
 the call did not return. On a mixed-channel flow the returned rate is a blend across channels that
 report the event and channels that cannot (`rates.md`).
 
-## 5. The `ScenarioClient*` metrics can be empty on a live project
+## 5. The `ScenarioClient*` metrics count people, one flow and one period at a time
 
-`[measured]` On a project with 92 flows and `ScenarioExecutionsCount: 253,800` in the window,
-`ScenarioClientCount` came back **0** — in the same answer where revenue, orders, sends and every
-rate were populated.
+The per-customer family (`ScenarioClientCount`, `ScenarioClientDeliveries`, `ScenarioClientOrders`,
+`ScenarioClientOrderRate`, `ScenarioClientRevenue`, `ScenarioClientAvgDeliveries`) counts distinct
+customers of one flow. One number per flow comes for exactly one day, one Monday-to-Sunday week or
+one calendar month; any other window comes back as a number per day, week or month. **Never add them
+up**, across periods or across flows: one customer would be counted several times.
 
-A zero there is a metric this project does not populate, **not a flow that reached nobody**. Check
-`ScenarioClientCount` against `ScenarioExecutionsCount` before any sentence rests on the
-per-customer family (`ScenarioClientRevenue`, `ScenarioClientOrders`, `ScenarioClientOrderRate`,
-`ScenarioClientDeliveries`, `ScenarioClientAvgDeliveries`); when executions are non-zero and clients
-are zero, declare the family unavailable once in `## What we do not know` and judge on the metrics
-that are populated.
+- For a figure in this audit, ask for the last full calendar month without `timelineBucket`, and name
+  that month next to the figure when the rest of the report covers another window.
+- `—` in the summary is by design: there is no number for several flows together.
+- `—` in a flow's row means no record. Compare with the flow's own total (`ScenarioExecutionsCount`,
+  `Deliveries`, `Orders`): zero there is zero people; above zero, the people were not counted, and
+  that goes in `## What we do not know`.
+- `ScenarioClientRevenue` is revenue per customer who received a message, not the flow's revenue.
 
 ## 6. A wrong goal name errors; it does not fall back
 
