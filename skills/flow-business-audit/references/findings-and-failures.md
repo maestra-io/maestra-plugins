@@ -19,9 +19,10 @@ the handover check, and how an empty value and each word of ours reach the reade
   finding either — the floor and the traps below still decide.
 - **A rate on a multi-channel flow is a blend, not a rate.** Opens near zero on a flow that sends
   mostly push or SMS is the channel mix: `flow_report` returns one `OpenRate` per flow, over the
-  channels that report the event. Where a rate decides a verdict on such a flow, re-run with
-  `channels` pinned and say which channel the rate covers (`rates.md`, "What the denominators are,
-  and what that forbids"); an aggregate rate, if quoted at all, is said to be one.
+  channels that report the event, and the `channels` filter does not split it. Where a rate decides
+  a verdict on such a flow, read it per mailing from `campaign_report` and say which channel it
+  covers (`rates.md`, "What the denominators are, and what that forbids"); an aggregate rate, if
+  quoted at all, is said to be one.
 - **One effect across every flow is one project-level finding**, not N degradations — named once,
   with the cause marked unestablished after the readings the run holds have been spent.
 - **Compare like for like.** Closed, comparable periods. The fresh side of any pair is understated

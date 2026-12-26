@@ -48,7 +48,8 @@ On a single-project connection there is nothing to resolve and nothing to ask.
 | `goalName` | which goal money is counted against | only when the user named one; see invariant 6 |
 | `includeFlowIds` / `excludeFlowIds` | pin to, or exclude, flow ids | `includeFlowIds` for T1m and T5; `excludeFlowIds` to page past 200 |
 | `flowNameContains` | substring match on the name | only when the id is not yet known — it can match several flows |
-| `brands`, `channels`, `folders` | narrow the population | only when a verdict needs one channel or one brand; named in the report when used |
+| `brands`, `folders` | narrow the population | only when a verdict needs one brand or folder; named in the report when used |
+| `channels` | keeps the flows that have a mailing in the channel; **their numbers stay all-channel** | only to find those flows, never for the numbers of one channel (`rates.md`) |
 | `activeOnly` | drop flows not currently running | **off** — a flow paused mid-period still earned what it earned |
 | `startedInPeriodOnly` | only flows that first ran in the window | off, unless the question is about newly launched flows |
 | `reason` | free-form note on why this call | fill it — it is what makes the run log readable |
@@ -138,7 +139,7 @@ The ones that return a well-formed answer and mislead:
 | What arrived | What it usually means | What to do |
 |---|---|---|
 | A breakdown that looks complete | `top N of M` with M above N — capped | Raise `topN`, or page with `excludeFlowIds` (invariant 2) |
-| An empty report after a `channels` filter | the channel name is wrong or wrongly cased | Drop the filter, read the channels in use, re-pin (invariant 7) |
+| An empty report after a `channels` filter | the channel name is wrong or wrongly cased | Read the channels in use from the send steps, re-pin (invariant 7) |
 | A flow missing from the breakdown | it sent nothing in the window | Subtract from `flows_list`; do not read it as zero (invariant 3) |
 | `ScenarioClientCount: 0` beside non-zero executions | the project does not populate the family | Declare it unavailable; do not report "reached nobody" (invariant 5) |
 | A name ending in `..` | clipped, and possibly ambiguous | Resolve before printing or matching (invariant 8) |

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.11.1 — 2026-12-25
+
+`flow-business-audit` — on a flow with several channels, the rates of one channel are read from
+`campaign_report`.
+
 ## 1.11.0 — 2026-12-11
 
 `maestra-email-ops` 1.2.0 — sets a bulk campaign's "Don't send to" list: up to 10 segments whose customers

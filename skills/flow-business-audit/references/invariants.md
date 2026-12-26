@@ -106,8 +106,8 @@ unrecognised one "returns an empty report rather than an error". The same is tru
 `campaign_report`.
 
 An empty answer after adding `channels` means the name is wrong far more often than it means the
-flow is silent. Drop the filter, read the breakdown to see which channels the project actually uses,
-and pin the correct spelling. Never report "no sends on SMS" from an empty filtered answer.
+flow is silent. The breakdown has no channel column: read the channels the project uses from the
+flows' send steps (`flows_lookup`), and pin the correct name. Never report "no sends on SMS" from an empty filtered answer.
 
 ## 8. Names arrive clipped
 

@@ -4,7 +4,7 @@ Every rate the audit prints comes back as a named metric on the **same `flow_rep
 money and the volume (`metrics-map.md`, "the overview, in one call"). There is nothing to compute and
 no denominator to assemble: `OpenRate`, `ClickRate`, `CTOR`, `ConversionRate`, `DeliveryRate`,
 `UnsubscribeRate`, `SpamRate` and `BounceRate` are asked for by name, per flow in the breakdown and
-for the project in `## Summary`.
+for the project in `## Summary`. One channel of a mixed flow is the exception (below).
 
 That makes this file short, and moves its weight to the part that was never mechanical: **which rate
 is allowed to decide what, when a rate is quotable at all, and which rate belongs to a different
@@ -45,11 +45,14 @@ and never reconstruct a rate the call did not return.
 
 **A rate over a mixed-channel flow is a blend.** A flow that sends both email and SMS has one
 `OpenRate` row, and SMS reports no opens. The number is real and it is not comparable to a
-single-channel flow's. Where a rate decides a verdict on a mixed flow, re-run the overview with
-`channels` pinned to the one channel the verdict is about, and say in the row which channel the rate
-covers. Channel names are exact point-of-contact system names and **case-sensitive**; an unrecognised
-one returns an empty report rather than an error, so an empty answer after adding `channels` means
-the name is wrong, not that the flow is silent (`calling-the-tools.md`).
+single-channel flow's. **`channels` does not split it**: it selects flows, and their numbers still
+cover every channel they send in. For one channel, read the flow's mailings in it from
+`campaign_report` (T3f in `beyond-the-overview.md`, with `channels` set and `mode="Full"`), name them
+in the row, and compare them with the channel's own rate in that answer's `## Summary`.
+Use a mailing only if no other flow sent it in the window, in any version, and it has at least 2,000
+`Sent`: the row has no deliveries, so this is twice the floor below. No such mailing, no
+`campaign_report`, mobile push or the project's own channel (far fewer can be delivered there): the
+verdict is "can't judge by channel".
 
 **Opens are not what they were.** Inflated and suppressed open rates are both ordinary now — mail
 privacy protection opens on the customer's behalf, and some clients never report. An open-rate

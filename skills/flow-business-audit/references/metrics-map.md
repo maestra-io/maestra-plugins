@@ -132,6 +132,7 @@ it is established by subtracting this breakdown from `flows_list`, never by read
 `brands`, `channels` (exact point-of-contact system names, case-sensitive — an unknown one returns
 an empty report rather than an error), `folders`, `includeFlowIds` / `excludeFlowIds`,
 `flowNameContains`, `activeOnly`, `startedInPeriodOnly`.
+`channels` narrows the list of flows, not their numbers (`rates.md`).
 
 **`activeOnly=true` is not the audit's default.** A flow paused mid-period still earned what it
 earned, and dropping it silently rewrites the period's money. Leave it off; read status from
