@@ -71,7 +71,7 @@ The left column is the key above; the right column is the name `flow_report` acc
 | `metric.revenuePerDelivery` | derived — `Revenue ÷ Deliveries` on the same row, recorded as a derivation in the log; `ConversionRevenuePerRecipient` is a different definition, read its schema line before printing it under this label |
 | `metric.executions` | `flows_lookup`'s counters — the structure's own, over their own ~30-day window, not a `flow_report` metric |
 | `metric.flowRuns` | `ScenarioExecutionsCount` |
-| `metric.uniqueCustomers` / `metric.customersWithDeliveries` | `ScenarioClientCount` / `ScenarioClientDeliveries` — measured empty on live projects (`../invariants.md`, 5); print only where populated |
+| `metric.uniqueCustomers` / `metric.customersWithDeliveries` | `ScenarioClientCount` / `ScenarioClientDeliveries` — one flow, one full calendar month; never added up (`../invariants.md`, 5) |
 | `metric.revenueByOrderDate`, `metric.businessRevenue`, `metric.ownLevel` | not `flow_report` metrics — named to explain, never fetched |
 
 ## The four verdicts, fixed

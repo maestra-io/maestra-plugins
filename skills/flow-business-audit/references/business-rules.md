@@ -154,13 +154,12 @@ rise — and the fix is inside the scenario: the wait between steps, the repeat 
 (`structural-causes.md`, row K).
 
 What this audit reads: the reporting data's sends and deliveries (volume), the start block's
-execution count (reach into the scenario, ~30-day window, `flows_lookup`) — and, **only where the
-platform populates it**, `flow_report`'s per-customer family: `ScenarioClientCount` (distinct
-customers who entered), `ScenarioClientDeliveries` and `ScenarioClientAvgDeliveries` (customers
-reached and messages per customer), which settle reach against frequency directly. That family is
-measured empty on live projects (`invariants.md`, 5): where it is zero beside non-zero executions,
-**frequency is a hypothesis here, never an established cause**, and the probe is those very figures
-on a project that populates them, or an export of messages per customer for the month.
+execution count (reach into the scenario, ~30-day window, `flows_lookup`) — and `flow_report`'s
+per-customer family for one full calendar month: `ScenarioClientCount` (distinct customers who
+entered), `ScenarioClientDeliveries` and `ScenarioClientAvgDeliveries` (customers reached and
+messages per customer), which settle reach against frequency directly. Where a flow has no record
+there (`invariants.md`, 5), **frequency is a hypothesis here, never an established cause**, and the
+probe is an export of messages per customer for the month.
 
 ## What a recommendation has to contain
 
