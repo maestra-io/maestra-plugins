@@ -79,10 +79,11 @@ customers of one flow. One number per flow comes for exactly one day, one Monday
 one calendar month; any other window comes back as a number per day, week or month. **Never add them
 up**, across periods or across flows: one customer would be counted several times.
 
-- For a figure in this audit, ask for the last full calendar month without `timelineBucket`, and name
-  that month next to the figure when the rest of the report covers another window.
+- For a figure in this audit, ask for the full calendar month under audit without `timelineBucket`.
+  When the audit covers another window, take the last full calendar month in it or before it, and name
+  that month next to the figure.
 - `—` in the summary is by design: there is no number for several flows together.
-- `—` in a flow's row means no record. Compare with the flow's own total (`ScenarioExecutionsCount`,
+- `—` in a flow's row, or a 0 beside a non-zero total, means no record. Compare with the flow's own total (`ScenarioExecutionsCount`,
   `Deliveries`, `Orders`): zero there is zero people; above zero, the people may not have been
   counted, and that goes in `## What we do not know`.
 - Judge reach by `ScenarioClientDeliveries`, not by `ScenarioClientCount`: the latter can include

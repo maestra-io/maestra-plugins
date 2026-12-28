@@ -156,8 +156,9 @@ rise — and the fix is inside the scenario: the wait between steps, the repeat 
 What this audit reads: the reporting data's sends and deliveries (volume), the start block's
 execution count (reach into the scenario, ~30-day window, `flows_lookup`) — and `flow_report`'s
 per-customer family for one full calendar month: `ScenarioClientDeliveries` and
-`ScenarioClientAvgDeliveries` (customers reached and messages per customer), which settle reach
-against frequency directly. Where a flow has no record there (`invariants.md`, 5), **frequency is a
+`ScenarioClientAvgDeliveries` (customers reached and messages per customer), which show reach
+against frequency for that month. To name the cause of a change, read the same two for a comparable
+month. Where a flow has no record there (`invariants.md`, 5), **frequency is a
 hypothesis here, never an established cause**, and the probe is an export of messages per customer
 for the month.
 
