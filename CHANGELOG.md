@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.12.1 — 2026-12-31
+
+`flow-business-audit` — unique customers of a flow are read from `flow_report` for one full calendar month and
+never added up.
+
 ## 1.12.0 — 2026-12-31
 
 `maestra-email-ops` 1.3.0 — sets a campaign's subscription topic with `subscriptionTopic` of `campaign_edit`.
