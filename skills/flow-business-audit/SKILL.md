@@ -259,9 +259,8 @@ its attribution admits — never `Orders ÷ Deliveries` (`rates.md`).
 **Two things to check on that answer before anything is read off it.** `top N of M` in the breakdown
 header — a capped breakdown looks exactly like a complete one, and "top 20 of 92" is not the project
 (`invariants.md`, 2); raise `topN` to 200 and page with `excludeFlowIds` past that. And
-`ScenarioClientCount` against `ScenarioExecutionsCount` — a zero beside non-zero executions means the
-per-customer family is unpopulated on this project, not that the flows reached nobody
-(`invariants.md`, 5); declare it unavailable once and judge on what is populated.
+the `ScenarioClient*` family, which counts people of one flow in one day, week or month: never added
+up, and `—` is not a zero (`invariants.md`, 5).
 
 **No rate is derivable from the counters beside it** — ask for the rate you intend to print
 (`rates.md`).
@@ -396,8 +395,8 @@ tools**: each describes its own population (`invariants.md`, "Numbers from two d
 not added together"). From `email_health_report` only the thresholds and the industry median travel
 here; its brand values do not. **Entries into a scenario over the period are `flow_report`'s own
 `ScenarioExecutionsCount`**, printed under its own name (`metrics-map.md`, "The map"); the
-per-customer family beside it is printed only where the platform populates it (`invariants.md`, 5)
-and otherwise goes to `## What we do not know`. Per-flow parity with the platform's screen goes
+per-customer family beside it is asked for one full calendar month, and a flow without a record goes
+to `## What we do not know` (`invariants.md`, 5). Per-flow parity with the platform's screen goes
 there whatever tools are present.
 
 ### 8. Select for the deck — only when the report form is the proposal deck

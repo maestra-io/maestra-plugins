@@ -81,12 +81,9 @@ for a name that is not on this list is an error, not a silently dropped column.
 `ScenarioClientDeliveries`, `ScenarioClientOrderRate`, `ScenarioClientOrders`,
 `ScenarioClientRevenue`, `ScenarioClientAvgDeliveries`.
 
-> **The `ScenarioClient*` family can come back as zeros on a project where the rest of the report is
-> full.** It was measured at `ScenarioClientCount: 0` against a live project with 92 flows and
-> 253,800 executions in the window. **A zero there is not a finding** — it is a metric this project
-> does not populate. Check it against `ScenarioExecutionsCount` before any sentence rests on it; if
-> executions are non-zero and clients are zero, the per-customer figures are unavailable for this
-> project and that goes in `## What we do not know`, not into a verdict.
+> **The `ScenarioClient*` family counts distinct customers of one flow** and has one number only for
+> exactly one day, Monday-to-Sunday week or calendar month. Never add its values up across periods or
+> flows, and never read `—` as zero (`invariants.md`, 5).
 
 ---
 
