@@ -83,7 +83,8 @@ The sending protocol is mandatory in both cases:
 | "styling", "design", "branded letter styles", "the style of all buttons/headings" | the email's branded letter styles: `visual_template_theme_get` and `<Theme>` in the JSX (§3), not subject |
 | Change the template type: "rebuild it in the visual editor", "convert it to HTML" | "Changing the template type" |
 | "email subject", sender, preheader | `campaign_get` → `campaign_edit_content` |
-| Name, subscription topic, UTM, schedule | `campaign_get` → `campaign_edit` |
+| Name, UTM, schedule | `campaign_get` → `campaign_edit` |
+| Subscription topic | `campaign_get` → `entities_list(entityType: "SubscriptionTopic")`, only topics of the campaign's brand (`brandSystemName`), the user picks by name → `campaign_edit` with `subscriptionTopic`: the topic's `internalId`, or `"none"` to remove it |
 | A block or a row only for a segment, or hidden from one | `segments_list` with `entityType: User`, only segments of `Active` segmentations, the user picks by name → show or hide → the Generator writes `targeting` → the line in the save confirmation |
 | Set recipients: a segment or a filter; keep segments out ("Don't send to") | `references/recipients.md` |
 | A new campaign from scratch | "New campaign from scratch": folder/brand lookup → email details card (`maestra-email` step 0) → `campaign_create` |
