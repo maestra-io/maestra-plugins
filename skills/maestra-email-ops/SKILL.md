@@ -3,7 +3,7 @@ name: maestra-email-ops
 description: Operational actions for Maestra emails — preview, reading and saving the visual template, branded letter styles, saved templates (an email by one, changing, creating, copying), saved blocks, a block shown only to a segment, reading/editing campaign metadata and recipients (a segment or a filter, and segments kept out with "Don't send to"), what a campaign still needs to go out, test sends, finding gallery assets via MCP, uploading images from the user's machine through the MCP App panel, PNG preview links, and an inbox-style mockup of the finished email (before/after when there is an earlier version) to share with a client or the team. Use together with the maestra-email skill when images, a preview, a check, a test send or a write to Maestra are needed, or when the user wants a picture of the email as it looks in an inbox ("before/after", "до/после", "mockup", "скриншот для клиента").
 metadata:
   author: Maestra.io
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 > Note: `Mindboxeditor` is the platform's literal editor-kind value returned by the API (legacy name); do not rename it.
@@ -83,7 +83,7 @@ The sending protocol is mandatory in both cases:
 | "styling", "design", "branded letter styles", "the style of all buttons/headings" | the email's branded letter styles: `visual_template_theme_get` and `<Theme>` in the JSX (§3), not subject |
 | Change the template type: "rebuild it in the visual editor", "convert it to HTML" | "Changing the template type" |
 | "email subject", sender, preheader | `campaign_get` → `campaign_edit_content` |
-| Name, UTM, schedule | `campaign_get` → `campaign_edit` |
+| Name, subscription topic, UTM, schedule | `campaign_get` → `campaign_edit` |
 | A block or a row only for a segment, or hidden from one | `segments_list` with `entityType: User`, only segments of `Active` segmentations, the user picks by name → show or hide → the Generator writes `targeting` → the line in the save confirmation |
 | Set recipients: a segment or a filter; keep segments out ("Don't send to") | `references/recipients.md` |
 | A new campaign from scratch | "New campaign from scratch": folder/brand lookup → email details card (`maestra-email` step 0) → `campaign_create` |
@@ -437,6 +437,12 @@ missing, in words, offering to fill in what MCP can:
   another; `not set` — ask for the name and the address, there is no list of senders to pick from;
 - **recipients** of a bulk campaign — `Recipients: not selected`: offer a segment or a filter
   (`references/recipients.md`); an automated campaign takes its audience from the flow;
+- **subscription topic** — when `campaign_get` shows none on a campaign that is not transactional, list the
+  topics of the campaign's brand (`entities_list(entityType: "SubscriptionTopic")`, the brand is in
+  `brandSystemName`). There are some — say that without a topic the campaign does not look at subscriptions to
+  topics or at unsubscribes from them, and ask which topic to set, or whether to leave it without one; never
+  pick one yourself. The brand has none — do not raise it. Set with `subscriptionTopic` of `campaign_edit`: the
+  topic's `internalId`;
 - **a segment in "Don't send to" that is not calculated** — when the save errors name it, offer to wait for the
   calculation or to remove it from the list; `readyForSending: no` with no named error and a non-empty
   "Don't send to" list — name such a segment as a possible cause only (`references/recipients.md`);
@@ -444,8 +450,8 @@ missing, in words, offering to fill in what MCP can:
   Generator;
 - the schedule, if the user wants a date.
 
-Fields go in through `campaign_edit_content` and `campaign_edit` by the version chain. Subscription topic and the
-launch itself are done in the UI — say so last, and offer a test send of the email.
+Fields go in through `campaign_edit_content` and `campaign_edit` by the version chain. The launch itself is done in
+the UI — say so last, and offer a test send of the email.
 
 ### `campaign_edit_content`
 

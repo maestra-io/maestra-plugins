@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.12.0 — 2026-12-31
+
+`maestra-email-ops` 1.3.0 — sets a campaign's subscription topic with `subscriptionTopic` of `campaign_edit`.
+The send checklist names a missing topic when the brand has topics, and asks which one to set.
+
 ## 1.11.1 — 2026-12-25
 
 `flow-business-audit` — on a flow with several channels, the rates of one channel are read from
